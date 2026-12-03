@@ -24,7 +24,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: "Vincent Paul Torreon — Aspiring Software Developer",
-  description: "Personal portfolio of Vincent Paul Torreon, BSIT student.",
+  description: "Personal portfolio of Vincent Paul Torreon, aspiring software developer.",
 };
 
 export default function RootLayout({

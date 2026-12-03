@@ -1,8 +1,8 @@
 /* ===== TOKENS ===== */
 :root {
-  --bg: #050507;
-  --surface: #0b0c10;
-  --surface-elevated: #11131a;
+  --bg: #080c14;
+  --surface: #0d1320;
+  --surface-elevated: #131b2b;
   --border: rgba(255, 255, 255, 0.08);
   --border-hover: rgba(255, 255, 255, 0.18);
   --text: #a1a1aa;
@@ -79,56 +79,49 @@ a:hover {
 }
 
 /* ===== MOTION: SCROLL REVEAL ===== */
+/* One fade-up used everywhere: same distance, duration and easing */
+:root {
+  --fade-distance: 24px;
+  --fade-duration: 0.8s;
+}
+
 .reveal {
   opacity: 0;
-  transform: translateY(32px);
-  filter: blur(4px);
+  transform: translateY(var(--fade-distance));
   transition:
-    opacity 0.9s var(--ease-out-expo),
-    transform 0.9s var(--ease-out-expo),
-    filter 0.9s var(--ease-out-expo);
-  will-change: opacity, transform;
+    opacity var(--fade-duration) var(--ease-out-expo),
+    transform var(--fade-duration) var(--ease-out-expo);
 }
 
 .reveal.in {
   opacity: 1;
   transform: translateY(0);
-  filter: blur(0);
 }
 
 /* ===== MOTION: HERO STAGGERED ENTRANCE ===== */
 .intro {
   opacity: 0;
-  transform: translateY(22px);
-  animation: fadeUp 0.95s var(--ease-out-expo) forwards;
+  transform: translateY(var(--fade-distance));
+  animation: fadeUp var(--fade-duration) var(--ease-out-expo) forwards;
   animation-delay: var(--d, 0ms);
 }
 
 .word-mask {
   display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
-  padding-bottom: 0.1em;
-  margin-bottom: -0.1em;
   margin-right: 0.25em;
 }
 
 .word-mask > span {
   display: inline-block;
-  transform: translateY(115%);
-  animation: wordRise 1s var(--ease-out-expo) forwards;
+  opacity: 0;
+  transform: translateY(var(--fade-distance));
+  animation: fadeUp var(--fade-duration) var(--ease-out-expo) forwards;
   animation-delay: var(--d, 0ms);
 }
 
 @keyframes fadeUp {
   to {
     opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes wordRise {
-  to {
     transform: translateY(0);
   }
 }
@@ -162,13 +155,11 @@ a:hover {
 @keyframes quoteFadeIn {
   from {
     opacity: 0;
-    transform: translateY(14px);
-    filter: blur(3px);
+    transform: translateY(var(--fade-distance));
   }
   to {
     opacity: 1;
     transform: translateY(0);
-    filter: blur(0);
   }
 }
 
@@ -238,7 +229,7 @@ a:hover {
   align-items: center;
   gap: 28px;
   padding: 6px 8px 6px 6px;
-  background-color: rgba(11, 12, 16, 0.65);
+  background-color: rgba(13, 19, 32, 0.65);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.09);
@@ -247,7 +238,7 @@ a:hover {
 }
 
 .nav-pill.scrolled {
-  background-color: rgba(11, 12, 16, 0.9);
+  background-color: rgba(13, 19, 32, 0.9);
   border-color: rgba(255, 255, 255, 0.14);
 }
 
@@ -330,8 +321,6 @@ a:hover {
   align-items: center;
   padding: 120px 24px 100px;
   overflow: hidden;
-  --mx: 30%;
-  --my: 25%;
 }
 
 .hero-glow {
@@ -340,7 +329,7 @@ a:hover {
   pointer-events: none;
   background:
     radial-gradient(
-      650px circle at var(--mx) var(--my),
+      650px circle at 30% 25%,
       rgba(59, 130, 246, 0.14),
       transparent 70%
     ),
@@ -431,7 +420,7 @@ a:hover {
 
 /* ===== INTERACTIVE TERMINAL ===== */
 .terminal {
-  background-color: #090a0e;
+  background-color: #060a12;
   border: 1px solid var(--border);
   border-radius: 14px;
   overflow: hidden;
@@ -444,7 +433,7 @@ a:hover {
   align-items: center;
   gap: 14px;
   padding: 12px 16px;
-  background-color: #0d0f15;
+  background-color: #0a101a;
   border-bottom: 1px solid var(--border);
 }
 
@@ -555,7 +544,7 @@ a:hover {
   padding: 10px 20px;
   font-size: 11.5px;
   color: var(--text-muted);
-  background-color: #0b0c11;
+  background-color: #0d1320;
   border-top: 1px solid var(--border);
 }
 
@@ -929,7 +918,7 @@ h3 {
 }
 
 .quote-swap {
-  animation: quoteFadeIn 0.6s var(--ease-out-expo) both;
+  animation: quoteFadeIn var(--fade-duration) var(--ease-out-expo) both;
 }
 
 .quote-text {
@@ -1235,7 +1224,7 @@ h3 {
     align-items: flex-start;
     gap: 14px;
     padding: 20px;
-    background-color: rgba(11, 12, 16, 0.96);
+    background-color: rgba(13, 19, 32, 0.96);
     border: 1px solid var(--border-hover);
     border-radius: 18px;
   }
@@ -1269,5 +1258,159 @@ h3 {
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
+  }
+}
+/* ===== SECTION ATMOSPHERE (same navy + blue as the hero) ===== */
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    720px circle at 8% 0%,
+    rgba(59, 130, 246, 0.1),
+    transparent 70%
+  );
+}
+
+.section {
+  overflow: hidden;
+}
+
+.section.alt {
+  background: linear-gradient(180deg, #0b1322 0%, var(--surface) 100%);
+}
+
+.section.alt::before {
+  background: radial-gradient(
+    720px circle at 92% 0%,
+    rgba(59, 130, 246, 0.1),
+    transparent 70%
+  );
+}
+
+.footer {
+  background: linear-gradient(180deg, var(--surface) 0%, #070a11 100%);
+}
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .intro,
+  .word-mask > span {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+}
+
+/* ===== LIFE: DRAWN LINES + HOVER ===== */
+.resume-block,
+.service-item,
+.thought-item,
+.contact-form {
+  position: relative;
+  border-top: none;
+}
+
+/* The top line draws itself in when the block fades in */
+.resume-block::before,
+.service-item::before,
+.thought-item::before,
+.contact-form::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.16);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition:
+    transform 1.2s var(--ease-out-expo) 0.2s,
+    background-color 0.3s var(--ease-smooth);
+}
+
+.reveal.in.resume-block::before,
+.reveal.in.service-item::before,
+.reveal.in .thought-item::before,
+.reveal.in .contact-form::before {
+  transform: scaleX(1);
+}
+
+.resume-block:hover::before,
+.service-item:hover::before,
+.thought-item:hover::before {
+  background-color: var(--accent-light);
+}
+
+.resume-block h3,
+.service-item h3,
+.thought-item h3 {
+  transition: transform 0.35s var(--ease-smooth);
+}
+
+.resume-block:hover h3,
+.service-item:hover h3,
+.thought-item:hover h3 {
+  transform: translateX(5px);
+}
+
+.block-number {
+  transition: color 0.3s var(--ease-smooth);
+}
+
+.resume-block:hover .block-number,
+.service-item:hover .block-number {
+  color: var(--white);
+}
+
+/* Projects lift a little */
+.project-img,
+.project-placeholder {
+  transition:
+    transform 0.5s var(--ease-smooth),
+    border-color 0.3s var(--ease-smooth);
+}
+
+.project-item:hover .project-img,
+.project-item:hover .project-placeholder {
+  transform: translateY(-4px);
+  border-color: rgba(96, 165, 250, 0.45);
+}
+
+/* Skill tags */
+.skills span,
+.tool-tags span {
+  transition:
+    border-color 0.25s var(--ease-smooth),
+    color 0.25s var(--ease-smooth);
+}
+
+.skills span:hover,
+.tool-tags span:hover {
+  border-color: rgba(96, 165, 250, 0.5);
+  color: var(--white);
+}
+
+/* Photo warms up from grayscale on hover */
+.about-photo {
+  transition: filter 0.7s var(--ease-smooth);
+}
+
+.about-photo-frame:hover .about-photo {
+  filter: grayscale(0) contrast(1.05) brightness(0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resume-block::before,
+  .service-item::before,
+  .thought-item::before,
+  .contact-form::before {
+    transform: none;
+    transition: none;
   }
 }

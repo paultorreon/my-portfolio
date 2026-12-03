@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { CSSProperties, MouseEvent, SyntheticEvent } from "react";
+import type { CSSProperties, SyntheticEvent } from "react";
 import Image from "next/image";
 import ProjectCard from "./components/ProjectCard";
 import Reveal from "./components/Reveal";
@@ -31,14 +31,14 @@ const skillGroups = [
       "GUI Development",
     ],
   },
-  { title: "AI Skills", items: ["Prompt Engineering", "AI Literacy"] },
+  { title: "AI Skills", items: ["Prompt Engineering"] },
 ];
 
 const education = [
   {
     level: "College",
     school: "Holy Cross of Davao College",
-    dates: "BSIT (currently 2nd Year) · August 2024 – May 2029",
+    dates: "BSIT · August 2024 – May 2029",
   },
   {
     level: "Senior High School",
@@ -68,10 +68,6 @@ const services = [
   {
     title: "Prompt Engineering",
     text: "Writing clear prompts to get useful results from AI tools.",
-  },
-  {
-    title: "AI Literacy",
-    text: "Understanding how AI tools work and how to use them well.",
   },
   {
     title: "Continuous Learning",
@@ -133,7 +129,7 @@ function runCommand(command: string): string[] {
     case "whoami":
       return [
         "name: Vincent Paul Torreon",
-        "course: BSIT, 2nd Year",
+        "role: Aspiring Software Developer",
         "school: Holy Cross of Davao College",
         "interests: programming, coding, web development",
       ];
@@ -227,13 +223,6 @@ export default function Home() {
     setInput("");
   }
 
-  // Soft blue light that follows the mouse inside the hero
-  function handleHeroMove(event: MouseEvent<HTMLElement>) {
-    const box = event.currentTarget.getBoundingClientRect();
-    event.currentTarget.style.setProperty("--mx", `${event.clientX - box.left}px`);
-    event.currentTarget.style.setProperty("--my", `${event.clientY - box.top}px`);
-  }
-
   function changeQuote(step: number) {
     setQuoteIndex((prev) => (prev + step + quotes.length) % quotes.length);
     setQuoteKey((prev) => prev + 1);
@@ -293,7 +282,7 @@ export default function Home() {
 
       <main>
         {/* ===== HERO ===== */}
-        <section id="home" className="hero" onMouseMove={handleHeroMove}>
+        <section id="home" className="hero">
           <div className="hero-glow" />
           <div className="hero-inner">
             <div className="hero-text">
@@ -325,8 +314,8 @@ export default function Home() {
                 className="hero-desc intro"
                 style={{ "--d": "850ms" } as CSSProperties}
               >
-                I am an Information Technology student who loves programming and
-                learning new things about technology.
+                I love programming and learning new things about technology,
+                and I build with Python, C++, Java and the web.
               </p>
 
               <div
@@ -412,8 +401,8 @@ export default function Home() {
 
                 <Reveal delay={100}>
                   <p className="about-text">
-                    I am an Information Technology student who loves programming
-                    and learning new things about technology. Welcome to my
+                    I love programming and learning new things about
+                    technology. Welcome to my
                     personal portfolio where I share my background, skills, and
                     projects.
                   </p>
@@ -426,8 +415,8 @@ export default function Home() {
                       <strong>Aspiring Software Developer</strong>
                     </div>
                     <div>
-                      <span>Year Level</span>
-                      <strong>2nd Year</strong>
+                      <span>Based in</span>
+                      <strong>Davao, Philippines</strong>
                     </div>
                     <div>
                       <span>Focus</span>
@@ -594,7 +583,7 @@ export default function Home() {
 
             <Reveal className="center">
               <a
-                href="https://github.com/your-username"
+                href="https://github.com/paultorreon"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn secondary"
@@ -630,7 +619,7 @@ export default function Home() {
                     />
                     <div>
                       <strong>Vincent Paul Torreon</strong>
-                      <span>BSIT Student · Holy Cross of Davao College</span>
+                      <span>Aspiring Software Developer</span>
                       <small>{quote.source}</small>
                     </div>
                   </div>
@@ -711,7 +700,7 @@ export default function Home() {
                 <p>
                   <strong>Facebook:</strong>{" "}
                   <a
-                    href="https://www.facebook.com/your-profile"
+                    href="https://www.facebook.com/vincent.torreon.71"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -721,7 +710,7 @@ export default function Home() {
                 <p>
                   <strong>GitHub:</strong>{" "}
                   <a
-                    href="https://github.com/your-username"
+                    href="https://github.com/paultorreon"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -786,14 +775,14 @@ export default function Home() {
           <div>
             <h4>Connect</h4>
             <a
-              href="https://github.com/your-username"
+              href="https://github.com/paultorreon"
               target="_blank"
               rel="noopener noreferrer"
             >
               GitHub
             </a>
             <a
-              href="https://www.facebook.com/your-profile"
+              href="https://www.facebook.com/vincent.torreon.71"
               target="_blank"
               rel="noopener noreferrer"
             >
