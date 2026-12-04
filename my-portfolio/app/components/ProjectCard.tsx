@@ -7,15 +7,12 @@ type ProjectCardProps = {
 };
 
 export default function ProjectCard({ project, number }: ProjectCardProps) {
-  // No link yet means the project is "coming soon"
   const comingSoon = project.link === "";
+  const hideComingSoon = number === 1 || number === 2;
 
   return (
     <article className="project-item">
-      {/* Picture (or a "Coming Soon" box if there is no picture yet) */}
-      {project.image === "" ? (
-        <div className="project-placeholder">Coming Soon</div>
-      ) : (
+      {project.image !== "" ? (
         <Image
           src={project.image}
           alt={project.title}
@@ -23,17 +20,19 @@ export default function ProjectCard({ project, number }: ProjectCardProps) {
           height={375}
           className="project-img"
         />
+      ) : (
+        !hideComingSoon && (
+          <div className="project-placeholder">Coming Soon</div>
+        )
       )}
 
       <div className="project-info">
-        {/* padStart makes 1 become 01 */}
         <span className="project-number">
           Project {String(number).padStart(2, "0")}
         </span>
         <h3>{project.title}</h3>
         <p>{project.description}</p>
 
-        {/* Tools (only shown when there are some) */}
         {project.tools.length > 0 && (
           <div className="tool-tags">
             {project.tools.map((tool) => (
@@ -42,21 +41,22 @@ export default function ProjectCard({ project, number }: ProjectCardProps) {
           </div>
         )}
 
-        {/* Button: "Coming Soon" or "View Project" */}
-        <div className="project-action">
-          {comingSoon ? (
-            <span className="btn disabled">Coming Soon</span>
-          ) : (
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn"
-            >
-              View Project →
-            </a>
-          )}
-        </div>
+        {(!comingSoon || !hideComingSoon) && (
+          <div className="project-action">
+            {comingSoon ? (
+              <span className="btn disabled">Coming Soon</span>
+            ) : (
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn"
+              >
+                View Project →
+              </a>
+            )}
+          </div>
+        )}
       </div>
     </article>
   );

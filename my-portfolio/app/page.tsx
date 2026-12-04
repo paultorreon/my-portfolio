@@ -10,35 +10,72 @@ import { projects } from "./data/projects";
 /* ===================== DATA ===================== */
 
 const navItems = [
-  { label: "Work", href: "#projects" },
+  { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Resume", href: "#resume" },
-  { label: "Thoughts", href: "#thoughts" },
+  { label: "Works", href: "#projects" },
+  { label: "Contact", href: "#contact" },
 ];
 
 const skillGroups = [
   {
-    title: "Programming Languages",
-    items: ["Python", "C++", "Java", "HTML/CSS", "JavaScript"],
+    title: "Programming & Front-End",
+    description:
+      "Building structured interfaces, responsive layouts, and core application logic.",
+    items: [
+      "Python",
+      "C++",
+      "Java",
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "JavaScript (ES6+)",
+      "Responsive design",
+      "Accessibility basics",
+    ],
   },
   {
-    title: "Software Development & Tools",
+    title: "Data and back-end foundations",
+    description:
+      "Structuring and storing data, and connecting an interface to it.",
+    items: ["SQL / MySQL", "Database design", "REST APIs", "Firebase"],
+  },
+  {
+    title: "Workflow and design",
+    description: "How work moves from idea to a live site without surprises.",
     items: [
       "Git",
       "GitHub",
+      "Git & GitHub",
       "Visual Studio Code",
-      "Object-Oriented Programming (OOP)",
-      "GUI Development",
+      "VS Code",
+      "Figma",
+      "Vercel deployment",
+      "Browser DevTools",
     ],
   },
-  { title: "AI Skills", items: ["Prompt Engineering"] },
+  {
+    title: "Core & AI Skills",
+    description:
+      "Object-oriented structure, interface tools, and effective AI prompting.",
+    items: [
+      "Object-Oriented Programming (OOP)",
+      "GUI Development",
+      "Prompt Engineering",
+    ],
+  },
+  {
+    title: "Currently exploring",
+    description: "Where I'm pushing my skills next.",
+    items: ["Modern Web Architecture", "Full-Stack Workflows"],
+  },
 ];
 
 const education = [
   {
     level: "College",
     school: "Holy Cross of Davao College",
-    dates: "BSIT · August 2024 – May 2029",
+    dates: "August 2024 – May 2029",
   },
   {
     level: "Senior High School",
@@ -108,8 +145,53 @@ const thoughts = [
   },
 ];
 
-// Words of the hero headline (each one animates in separately)
 const heroWords = ["Hey,", "I'm", "Vincent."];
+
+/* ===================== ICONS ===================== */
+
+function SunIcon() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="4" />
+      <line x1="12" y1="2" x2="12" y2="5" />
+      <line x1="12" y1="19" x2="12" y2="22" />
+      <line x1="4.93" y1="4.93" x2="7.05" y2="7.05" />
+      <line x1="16.95" y1="16.95" x2="19.07" y2="19.07" />
+      <line x1="2" y1="12" x2="5" y2="12" />
+      <line x1="19" y1="12" x2="22" y2="12" />
+      <line x1="4.93" y1="19.07" x2="7.05" y2="16.95" />
+      <line x1="16.95" y1="7.05" x2="19.07" y2="4.93" />
+    </svg>
+  );
+}
+
+function MoonIcon() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+    </svg>
+  );
+}
 
 /* ===================== TERMINAL ===================== */
 
@@ -130,6 +212,7 @@ function runCommand(command: string): string[] {
       return [
         "name: Vincent Paul Torreon",
         "role: Aspiring Software Developer",
+        "location: Davao City, Philippines",
         "school: Holy Cross of Davao College",
         "interests: programming, coding, web development",
       ];
@@ -139,10 +222,15 @@ function runCommand(command: string): string[] {
         .map((skill) => `- ${skill}`);
     case "projects":
       return projects.map(
-        (project, index) => `${String(index + 1).padStart(2, "0")}  ${project.title}`
+        (project, index) =>
+          `${String(index + 1).padStart(2, "0")}  ${project.title}`
       );
     case "contact":
-      return ["email: paultorreon182@gmail.com", "phone: 09915737297"];
+      return [
+        "location: Davao City, Philippines",
+        "email: paultorreon182@gmail.com",
+        "phone: 09915737297",
+      ];
     default:
       return [`command not found: ${command} (type help)`];
   }
@@ -158,10 +246,11 @@ function makeLines(command: string): TerminalLine[] {
 /* ===================== PAGE ===================== */
 
 export default function Home() {
+  const [theme, setTheme] = useState<"light" | "dark">("dark");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [quoteIndex, setQuoteIndex] = useState(0);
-  const [quoteKey, setQuoteKey] = useState(0); // restarts the quote animation
+  const [quoteKey, setQuoteKey] = useState(0);
   const [input, setInput] = useState("");
   const [typed, setTyped] = useState("");
   const [booted, setBooted] = useState(false);
@@ -169,34 +258,57 @@ export default function Home() {
   const terminalRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
 
-  // Terminal "types" the first command by itself when the page loads
+  useEffect(() => {
+    const attr = document.documentElement.getAttribute("data-theme");
+    if (attr === "light" || attr === "dark") {
+      setTheme(attr);
+    }
+  }, []);
+
+  function toggleTheme() {
+    const nextTheme: "light" | "dark" = theme === "dark" ? "light" : "dark";
+    setTheme(nextTheme);
+    document.documentElement.setAttribute("data-theme", nextTheme);
+    try {
+      localStorage.setItem("theme", nextTheme);
+    } catch {
+      // Ignore storage errors in restricted environments
+    }
+  }
+
   useEffect(() => {
     const first = "whoami";
     let i = 0;
+    let intervalId: ReturnType<typeof setInterval> | undefined;
+    let finishId: ReturnType<typeof setTimeout> | undefined;
+
     const startDelay = setTimeout(() => {
-      const timer = setInterval(() => {
+      intervalId = setInterval(() => {
         i += 1;
         setTyped(first.slice(0, i));
         if (i === first.length) {
-          clearInterval(timer);
-          setTimeout(() => {
+          if (intervalId) clearInterval(intervalId);
+          finishId = setTimeout(() => {
             setLines(makeLines(first));
             setBooted(true);
           }, 350);
         }
       }, 110);
     }, 900);
-    return () => clearTimeout(startDelay);
+
+    return () => {
+      clearTimeout(startDelay);
+      if (intervalId) clearInterval(intervalId);
+      if (finishId) clearTimeout(finishId);
+    };
   }, []);
 
-  // Keep the terminal scrolled to the newest line
   useEffect(() => {
     if (terminalRef.current) {
       terminalRef.current.scrollTop = terminalRef.current.scrollHeight;
     }
   }, [lines, typed]);
 
-  // Scroll progress bar + navbar shadow
   useEffect(() => {
     function onScroll() {
       const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -232,12 +344,16 @@ export default function Home() {
 
   return (
     <>
+      <div className="bg-spotlight" aria-hidden="true" />
       <div className="progress" ref={progressRef} />
 
-      {/* ===== NAVIGATION (floating pill) ===== */}
+      {/* ===== NAVIGATION ===== */}
       <header className="navbar">
-        <nav className={scrolled ? "nav-pill scrolled" : "nav-pill"}>
-          <a href="#home" className="logo" aria-label="Back to top">
+        <nav
+          aria-label="Primary navigation"
+          className={scrolled ? "nav-pill scrolled" : "nav-pill"}
+        >
+          <a href="#home" className="logo" aria-label="Home">
             <svg
               width="22"
               height="22"
@@ -266,24 +382,36 @@ export default function Home() {
             ))}
           </div>
 
-          <a href="#contact" className="nav-cta">
-            Let&apos;s talk
-          </a>
+          <div className="nav-actions">
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={toggleTheme}
+              aria-label={
+                theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+              }
+              title={
+                theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+              }
+            >
+              {theme === "dark" ? <SunIcon /> : <MoonIcon />}
+            </button>
 
-          <button
-            type="button"
-            className="menu-btn"
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            Menu
-          </button>
+            <button
+              type="button"
+              className="menu-btn"
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen(!menuOpen)}
+            >
+              Menu
+            </button>
+          </div>
         </nav>
       </header>
 
       <main>
         {/* ===== HERO ===== */}
         <section id="home" className="hero">
-          <div className="hero-glow" />
           <div className="hero-inner">
             <div className="hero-text">
               <p
@@ -314,8 +442,10 @@ export default function Home() {
                 className="hero-desc intro"
                 style={{ "--d": "850ms" } as CSSProperties}
               >
-                I love programming and learning new things about technology,
-                and I build with Python, C++, Java and the web.
+                Passionate about programming and technology, I enjoy exploring
+                new ideas and building meaningful digital solutions. Discover my
+                skills, projects, and journey as I continue to grow in the world
+                of IT.
               </p>
 
               <div
@@ -360,7 +490,9 @@ export default function Home() {
 
                   {booted && (
                     <form className="terminal-form" onSubmit={handleSubmit}>
-                      <label htmlFor="terminal-input">vincent@portfolio:~$</label>
+                      <label htmlFor="terminal-input">
+                        vincent@portfolio:~$
+                      </label>
                       <input
                         id="terminal-input"
                         type="text"
@@ -387,46 +519,24 @@ export default function Home() {
           </a>
         </section>
 
-        {/* ===== ABOUT ===== */}
+        {/* ===== ABOUT (INCLUDES SKILLS) ===== */}
         <section id="about" className="section">
           <div className="container">
             <div className="about-layout">
               <div className="about-main">
                 <Reveal>
-                  <p className="eyebrow">A Little About Me</p>
-                  <h2 className="about-title">
-                    I want to build useful applications that help people.
-                  </h2>
+                  <p className="eyebrow">About</p>
+                  <h2 className="about-title">A Little About Me</h2>
                 </Reveal>
 
                 <Reveal delay={100}>
                   <p className="about-text">
-                    I love programming and learning new things about
-                    technology. Welcome to my
-                    personal portfolio where I share my background, skills, and
-                    projects.
+                    I&apos;m an Information Technology enthusiast passionate
+                    about exploring technology, discovering new ideas, and
+                    creating digital solutions. I value honesty, efficiency, and
+                    commitment, always making sure my work speaks louder than my
+                    words.
                   </p>
-                </Reveal>
-
-                <Reveal delay={180}>
-                  <div className="about-facts">
-                    <div>
-                      <span>Role</span>
-                      <strong>Aspiring Software Developer</strong>
-                    </div>
-                    <div>
-                      <span>Based in</span>
-                      <strong>Davao, Philippines</strong>
-                    </div>
-                    <div>
-                      <span>Focus</span>
-                      <strong>Programming / Web Development</strong>
-                    </div>
-                    <div>
-                      <span>Skills</span>
-                      <strong>Python / C++ / Java</strong>
-                    </div>
-                  </div>
                 </Reveal>
               </div>
 
@@ -437,58 +547,43 @@ export default function Home() {
                     alt="Profile picture of Vincent Paul Torreon"
                     width={520}
                     height={640}
+                    priority
                     className="about-photo"
                   />
                 </div>
               </Reveal>
             </div>
 
-            <div className="about-columns">
-              <Reveal className="about-col">
-                <span className="about-label">My Interests</span>
-                <p>
-                  I am interested in programming, coding, and web development. I
-                  enjoy learning different programming languages, exploring new
-                  technologies, and creating simple applications. I also like
-                  solving coding problems because they help me improve my skills
-                  and knowledge.
-                </p>
-              </Reveal>
-              <Reveal delay={120} className="about-col">
-                <span className="about-label">My Career Goals</span>
-                <p>
-                  My goal is to become a professional programmer or software
-                  developer. I want to improve my programming skills, gain more
-                  experience, and create useful applications that can help
-                  people. I also want to continue learning new technologies and
-                  become better at what I do.
-                </p>
-              </Reveal>
-            </div>
+            <Reveal delay={160} className="about-skills">
+              <span className="about-label">Skills</span>
+              <div className="about-skills-grid">
+                {skillGroups.map((group) => (
+                  <div className="skill-group" key={group.title}>
+                    <h3>{group.title}</h3>
+                    <p className="skill-group-desc">{group.description}</p>
+                    <div className="skills">
+                      {group.items.map((skill) => (
+                        <span key={skill}>{skill}</span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
           </div>
         </section>
 
-        {/* ===== RESUME ===== */}
+        {/* ===== RESUME (BACKGROUND) ===== */}
         <section id="resume" className="section alt">
           <div className="container">
             <Reveal>
               <p className="eyebrow">Resume</p>
-              <h2>Background &amp; Skills</h2>
+              <h2>Background</h2>
             </Reveal>
 
             <div className="resume-grid">
               <Reveal className="resume-block">
                 <span className="block-number">01</span>
-                <h3>Career Objective</h3>
-                <p>
-                  To become a skilled programmer who can build useful and
-                  well-designed applications, while continuously learning new
-                  technologies and improving my skills through real experience.
-                </p>
-              </Reveal>
-
-              <Reveal className="resume-block" delay={100}>
-                <span className="block-number">02</span>
                 <h3>Educational Background</h3>
                 <ul className="education-list">
                   {education.map((item) => (
@@ -499,30 +594,6 @@ export default function Home() {
                     </li>
                   ))}
                 </ul>
-              </Reveal>
-
-              <Reveal className="resume-block" delay={0}>
-                <span className="block-number">03</span>
-                <h3>Technical Skills</h3>
-                {skillGroups.map((group) => (
-                  <div className="skill-group" key={group.title}>
-                    <h4>{group.title}</h4>
-                    <div className="skills">
-                      {group.items.map((skill) => (
-                        <span key={skill}>{skill}</span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </Reveal>
-
-              <Reveal className="resume-block" delay={100}>
-                <span className="block-number">04</span>
-                <h3>Interests</h3>
-                <p>
-                  Focused on coding, game development, system maintenance, and
-                  AI prompting, with a creative interest in anime and manga.
-                </p>
               </Reveal>
             </div>
 
@@ -692,6 +763,9 @@ export default function Home() {
               <Reveal className="contact-info">
                 <h3>Contact Information</h3>
                 <p>
+                  <strong>Location:</strong> Davao City, Philippines
+                </p>
+                <p>
                   <strong>Email:</strong> paultorreon182@gmail.com
                 </p>
                 <p>
@@ -791,15 +865,18 @@ export default function Home() {
           </div>
           <div>
             <h4>Navigation</h4>
-            <a href="#projects">Work</a>
+            <a href="#home">Home</a>
             <a href="#about">About</a>
             <a href="#resume">Resume</a>
-            <a href="#thoughts">Thoughts</a>
+            <a href="#projects">Works</a>
             <a href="#contact">Contact</a>
           </div>
           <div>
             <h4>Contact</h4>
-            <a href="mailto:paultorreon182@gmail.com">paultorreon182@gmail.com</a>
+            <span>Davao City, Philippines</span>
+            <a href="mailto:paultorreon182@gmail.com">
+              paultorreon182@gmail.com
+            </a>
             <a href="tel:09915737297">09915737297</a>
           </div>
         </div>

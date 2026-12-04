@@ -21,10 +21,17 @@ export default function Reveal({
     const element = ref.current;
     if (!element) return;
 
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (prefersReducedMotion) {
+      setVisible(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        // Also reveal anything the visitor already scrolled/jumped past,
-        // so nothing is ever left invisible.
         if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
           setVisible(true);
           observer.disconnect();

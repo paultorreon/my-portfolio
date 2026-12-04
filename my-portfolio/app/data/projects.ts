@@ -1,32 +1,32 @@
-// The shape of one project
 export type Project = {
   title: string;
   description: string;
-  image: string; // leave "" if there is no picture yet
+  image: string;
   tools: string[];
-  link: string; // leave "" if there is no link yet (shows "Coming Soon")
+  link: string;
 };
 
-// The list of all my projects.
-// When you finish a real project, fill in the image, tools, and link.
 export const projects: Project[] = [
   {
-    title: "Project One",
-    description: "This project is coming soon. Stay tuned!",
-    image: "",
-    tools: [],
-    link: "",
+    title: "Soul Space",
+    description:
+      "A safe web space where students can freely share their thoughts and feelings.",
+    image: "/soul-space.png",
+    tools: ["HTML", "CSS"],
+    link: "", // Replace "" with your live site or GitHub URL when ready
   },
   {
-    title: "Project Two",
-    description: "This project is coming soon. Stay tuned!",
-    image: "",
-    tools: [],
-    link: "",
+    title: "GuildShop Hub", // Replace with your actual project name
+    description:
+      "An Android-friendly mobile web platform designed for fast and convenient recharging on the go.",
+    image: "/recharge-app.jpg",
+    tools: ["Android Web"], // Update with the stack you used
+    link: "", // Replace "" with your live site or GitHub URL when ready
   },
   {
-    title: "Project Three",
-    description: "This project is coming soon. Stay tuned!",
+    title: "More Coming Soon",
+    description:
+      "Stay tuned for future web and mobile development projects.",
     image: "",
     tools: [],
     link: "",
