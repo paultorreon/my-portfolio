@@ -211,7 +211,7 @@ function runCommand(command: string): string[] {
     case "whoami":
       return [
         "name: Vincent Paul Torreon",
-        "role: Aspiring Software Developer",
+        "role: Software Developer",
         "location: Davao City, Philippines",
         "school: Holy Cross of Davao College",
         "interests: programming, coding, web development",
@@ -433,7 +433,6 @@ export default function Home() {
                 ))}
                 <span className="word-mask role">
                   <span style={{ "--d": "680ms" } as CSSProperties}>
-                    Aspiring Software Developer.
                   </span>
                 </span>
               </h1>
